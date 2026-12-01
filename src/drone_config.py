@@ -7,5 +7,9 @@ class DroneConnectionConfig:
 
 
 class DroneConfig:
-    def __init__(self, drone_connection_config: DroneConnectionConfig, camera_connection_config: CameraConnectionConfig):
+    def __init__(
+        self,
+        drone_connection_config: DroneConnectionConfig,
+        camera_connection_config: CameraConnectionConfig,
+    ):
         pass

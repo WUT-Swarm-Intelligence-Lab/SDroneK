@@ -1,14 +1,17 @@
-
+from collections.abc import Callable
 
 from src.drone_connection import DroneConnection
 from src.position import Position
 
 
 class MovementController:
-    def __init__(self, drone_connection: DroneConnection, movement_state_listener: callable[[bool]] | None):
+    def __init__(
+        self,
+        drone_connection: DroneConnection,
+        movement_state_listener: Callable[[bool], None] | None,
+    ):
         self.__drone_connection = drone_connection
         self.__movement_state_listener = movement_state_listener
-        pass
 
     def initialize(self):
         pass

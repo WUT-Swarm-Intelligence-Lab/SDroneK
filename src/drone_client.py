@@ -1,18 +1,23 @@
+from collections.abc import Callable
+
 from connection_state import ConnectionStateEvent
+from drone_config import DroneConfig
 from src.camera_connection import CameraConnection
 from src.drone_connection import DroneConnection
 from src.light_house_position_reader import LightHousePositionReader
 from src.movement_controller import MovementController
 from src.position import Position
-from drone_config import DroneConfig
 
 
-class DroneClient():
-    def __init__(self, drone_config: DroneConfig,
-                 drone_connection_state_listener: callable[ConnectionStateEvent] | None,
-                 camera_connection_state_listener: callable[ConnectionStateEvent] | None,
-                 camera_frame_data_listener: callable[CameraConnection] | None,
-                 drone_ended_movement_listener: callable[None] | None):
+class DroneClient:
+    def __init__(
+        self,
+        drone_config: DroneConfig,
+        drone_connection_state_listener: Callable[[ConnectionStateEvent], None] | None,
+        camera_connection_state_listener: Callable[[ConnectionStateEvent], None] | None,
+        camera_frame_data_listener: Callable[[CameraConnection], None] | None,
+        drone_ended_movement_listener: Callable[[None], None] | None,
+    ):
         self.__drone_connection_state_listener = drone_connection_state_listener
         self.__camera_connection_state_listener = camera_connection_state_listener
         self.__drone_ended_movement_listener = drone_ended_movement_listener
@@ -66,4 +71,3 @@ class DroneClient():
 
     def rotate(self, angle: float):
         raise NotImplementedError()
-
