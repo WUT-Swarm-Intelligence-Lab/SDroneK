@@ -2,7 +2,7 @@
 
 This uses the [CrazySim](https://github.com/gtfactslab/CrazySim) simulator with [Gazebo](https://gazebosim.org/home) as a backend. [The `start.sh` script](./start.sh) uses the CrazySim instructions to set up the container. 
 
-In order to connect to the simulated drone use address: `udp://127.0.0.1:19850`
+In order to connect to the simulated drone use address `udp://127.0.0.1:19850` instead of the standard radio address.
 
 ## Prerequisites
 
