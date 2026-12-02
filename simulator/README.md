@@ -40,7 +40,7 @@ A window with the `Gazebo` simulator should appear on your screen.
 
 ## Launching in Headless Mode
 
-Headless Mode launches the simulator in the background. It's meant to be used in automated testing. In order to launch the simulator in headless mode you must provide the `--headless` argument as below:
+Headless Mode launches the simulator without a GUI simulator window. It's meant to be used in automated testing. In order to launch the simulator in headless mode you must provide the `--headless` argument as below:
 
 ```bash
 docker compose run --rm --service-ports crazysim /simulator/start.sh --headless
