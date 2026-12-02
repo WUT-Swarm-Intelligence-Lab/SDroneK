@@ -6,7 +6,7 @@ In order to connect to the simulated drone use address `udp://127.0.0.1:19850` i
 
 ## Prerequisites
 
-This guide assumes you are using [Docker Engine](https://docs.docker.com/engine/) instead of Docker Desktop. Using Docker Desktop may cause problems.
+This guide assumes you are using [Docker Engine](https://docs.docker.com/engine/) instead of Docker Desktop. Using Docker Desktop may cause problems with GUI mode, because of how Docker Desktop handles window system permissions.
 
 It also assumes you are entering all commands from the root of the repository.
 
