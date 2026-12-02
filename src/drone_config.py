@@ -1,9 +1,12 @@
 from src.camera_config import CameraConnectionConfig
 
 
+from dataclasses import dataclass
+
+
+@dataclass
 class DroneConnectionConfig:
-    def __init__(self, uri_to_connect: str):
-        pass
+    uri_to_connect: str
 
 
 class DroneConfig:
