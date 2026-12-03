@@ -1,3 +1,7 @@
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
 class CameraConnectionConfig:
-    def __init__(self, ip_address: str, port: int):
-        pass
+    ip_address: str
+    port: int
