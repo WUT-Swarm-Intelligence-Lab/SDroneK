@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from apscheduler.executors.pool import ThreadPoolExecutor
 import threading
 
 from position import Position
@@ -25,9 +26,12 @@ class DroneConnection:
         self.__connection_state_listener = connection_state_listener
         self.__connection_state = ConnectionState.DISCONNECTED
         self.__connection_initialized = threading.Event()
-        self.__scheduler = BackgroundScheduler()
+        executors = {
+            'default': ThreadPoolExecutor(1)
+        }
+        self.__scheduler = BackgroundScheduler(executors=executors)
         self.__scheduler.start()
-        self._xxx = 0
+        self.__crazyflie = Crazyflie()
 
     def connect(self) -> None:
         # if self.__connection_initialized.is_set():
@@ -43,17 +47,10 @@ class DroneConnection:
     def call_crazyflie_method(self, function_to_call: Callable[[Crazyflie], None]) -> None:
         def call_function() -> None:
             if self.__connection_state == ConnectionState.CONNECTED:
-                print('xxx' + str(self._xxx))
-                self._xxx += 1
                 function_to_call(self.__crazyflie)
         self.__scheduler.add_job(call_function)
 
     def __create_connection(self) -> None:
-        self.__crazyflie = Crazyflie()
-
-        def link_established_handler(link_uri: str) -> None:
-            self.__scheduler.add_job(lambda: self.__on_link_established(link_uri))
-
         def fully_connected_handler(link_uri: str) -> None:
             self.__scheduler.add_job(lambda: self.__on_connected(link_uri))
 
@@ -66,8 +63,7 @@ class DroneConnection:
         def lighthouse_position_received_handler(position: LocalizationPacket) -> None:
             self.__scheduler.add_job(lambda: self.__on_lighthouse_position_received(position))
 
-        self.__crazyflie.fully_connected.add_callback(fully_connected_handler)
-        self.__crazyflie.link_established.add_callback(link_established_handler)
+        self.__crazyflie.connected.add_callback(fully_connected_handler)
         self.__crazyflie.connection_failed.add_callback(connection_failed_handler)
         self.__crazyflie.connection_lost.add_callback(disconnected_handler)
         self.__crazyflie.loc.receivedLocationPacket.add_callback(lighthouse_position_received_handler)
@@ -75,12 +71,8 @@ class DroneConnection:
         self.__change_connection_state(ConnectionState.CONNECTING)
         self.__crazyflie.open_link(self.__drone_connection_config.uri_to_connect)
 
-    def __on_link_established(self, link_uri: str) -> None:
-        self.__change_connection_state(ConnectionState.CONNECTED)
-
     def __on_connected(self, link_uri: str) -> None:
-        print('xxx123123')
-        self._start_position_logging()
+        self.__change_connection_state(ConnectionState.CONNECTED)
 
     def __on_connection_failed(self, link_uri: str, message: str) -> None:
         self.__change_connection_state(ConnectionState.DISCONNECTED)
@@ -91,23 +83,12 @@ class DroneConnection:
     def __on_lighthouse_position_received(self, position: LocalizationPacket) -> None:
         pass
 
-    def _start_position_logging(self) -> None:
-        self._position_log = LogConfig(name="position", period_in_ms=1000)
-        self._position_log.add_variable("stateEstimate.x", "float")
-        self._position_log.add_variable("stateEstimate.y", "float")
-        self._position_log.add_variable("stateEstimate.z", "float")
-        self._position_log.data_received_cb.add_callback(self.__on_position_data)
-        self.__crazyflie.log.add_config(self._position_log)
-        self._position_log.start()
-
-    def __on_position_data(self, timestamp: int, data: dict, logblock: object) -> None:
-        position = Position(
-            x=data["stateEstimate.x"],
-            y=data["stateEstimate.y"],
-            z=data["stateEstimate.z"],
-        )
-        print(position)
-
+    def add_logging_for_drone(self, log_config: LogConfig) -> None:
+        def add_log_config():
+            if self.__connection_state == ConnectionState.CONNECTED:
+                self.__crazyflie.log.add_config(log_config)
+                log_config.start()
+        self.__scheduler.add_job(add_log_config)
 
     def __change_connection_state(self, new_state: ConnectionState) -> None:
         self.__connection_state = new_state
