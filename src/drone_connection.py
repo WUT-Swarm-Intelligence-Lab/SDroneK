@@ -72,6 +72,7 @@ class DroneConnection:
         self.__crazyflie.open_link(self.__drone_connection_config.uri_to_connect)
 
     def __on_connected(self, link_uri: str) -> None:
+        self.__crazyflie.supervisor.send_arming_request(True)
         self.__change_connection_state(ConnectionState.CONNECTED)
 
     def __on_connection_failed(self, link_uri: str, message: str) -> None:
