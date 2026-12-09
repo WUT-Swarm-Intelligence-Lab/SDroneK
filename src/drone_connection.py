@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from time import sleep
 from apscheduler.executors.pool import ThreadPoolExecutor
 import threading
 
@@ -98,3 +99,4 @@ class DroneConnection:
 
     def __close_connection(self) -> None:
         self.__crazyflie.close_link()
+        sleep(1)

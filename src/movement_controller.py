@@ -6,7 +6,7 @@ from drone_connection import DroneConnection
 from position import Position
 
 FINISH_MARGIN_PERCENTAGE = 100
-FINISH_MARGIN_S = 0.5
+FINISH_MARGIN_S = 0
 
 
 class MovementController:
