@@ -32,6 +32,7 @@ class DroneClient:
         self.__drone_ligthouse_position: Position | None = None
 
     def initialize(self) -> None:
+        self.__drone_connection = DroneConnection()
         "XXX driver init here? If it's case there should be a global var which store if it was initialized or not"
         "XXX function for connecting drone and camera"
         raise NotImplementedError()
