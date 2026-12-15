@@ -5,7 +5,7 @@ from typing import Callable, Optional
 from drone_connection import DroneConnection
 from position import Position
 
-FINISH_MARGIN_PERCENTAGE = 100
+FINISH_MARGIN_PERCENTAGE = 0
 FINISH_MARGIN_S = 0.5
 
 
@@ -13,7 +13,7 @@ class MovementController:
     def __init__(
         self,
         drone_connection: DroneConnection,
-        finish_move_listener: Optional[Callable[[None], None]] = None,
+        finish_move_listener: Optional[Callable[[], None]] = None,
     ):
         self.__drone_connection = drone_connection
         self.__finish_move_listener = finish_move_listener
