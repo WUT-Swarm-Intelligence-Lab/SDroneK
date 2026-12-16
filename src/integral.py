@@ -69,8 +69,9 @@ class TrapezoidalIntegrator:
 
         # Trapezoidal rule: v[k] = v[k-1] + (a[k-1] + a[k]) / 2 * dt
         avg_accel = (self._last_accel + accel) / 2.0
+        prev_velocity = self.velocity
+
         self.velocity = self.velocity + avg_accel * dt
-        self.velocity *= AIR_FRICTION * dt
         self.velocity = Vec3(
             0 if SPEED_THRESHOLD > abs(self.velocity.x) else self.velocity.x,
             0 if SPEED_THRESHOLD > abs(self.velocity.y) else self.velocity.y,
@@ -80,7 +81,6 @@ class TrapezoidalIntegrator:
         # Same rule for position: p[k] = p[k-1] + (v[k-1] + v[k]) / 2 * dt
         # NOTE: uses the *previous* velocity, not the one just computed.
         # XXX 2. probably it should be move before the velocity update. To correctly use prev_velocity and don't have false value.
-        prev_velocity = self.velocity - avg_accel * dt
         avg_velocity = (prev_velocity + self.velocity) / 2.0
         self.position = self.position + avg_velocity * dt
 
