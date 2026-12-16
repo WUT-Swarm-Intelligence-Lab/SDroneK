@@ -17,7 +17,7 @@ SAMPLING_TIME_MS = 100
 
 def stabilize_move(cf: Crazyflie, position_from_acc: Vec3):
     print(f'xxx: {position_from_acc}')
-    cf.high_level_commander.go_to(-position_from_acc.x, -position_from_acc.y, 0.0, 0, SAMPLING_TIME_MS / 1000, relative=True, linear=False)
+    cf.high_level_commander.go_to(-position_from_acc.x, -position_from_acc.y, 0.5, 0, SAMPLING_TIME_MS / 1000, relative=False, linear=False)
 
 
 class ContinuousIntegrator:
@@ -51,7 +51,6 @@ c = ContinuousIntegrator()
 
 connected = queue.Queue(maxsize=1)
 connection = None
-dd = None
 
 
 def handle_connection_state_change(state: ConnectionStateEvent, connection: DroneConnection) -> None:
@@ -98,7 +97,8 @@ if __name__ == '__main__':
     connection.add_logging_for_drone(acc_log)
     # connection.call_crazyflie_method(lambda)
 
-    sleep(1000)
+    sleep(20)
+    connection.call_crazyflie_method(lambda cf: cf.high_level_commander.land(0.0, 0.5))
     # print('xxx')
     # for i in range(3):
     #     x.move_to(Position(1.0, 1.0, 1.0), yaw=0.0, duration_s=2)

@@ -79,7 +79,7 @@ class TrapezoidalIntegrator:
 
         # Same rule for position: p[k] = p[k-1] + (v[k-1] + v[k]) / 2 * dt
         # NOTE: uses the *previous* velocity, not the one just computed.
-        # XXX probably it should be move before the velocity update. To correctly use prev_velocity and don't have false value.
+        # XXX 2. probably it should be move before the velocity update. To correctly use prev_velocity and don't have false value.
         prev_velocity = self.velocity - avg_accel * dt
         avg_velocity = (prev_velocity + self.velocity) / 2.0
         self.position = self.position + avg_velocity * dt
@@ -131,7 +131,7 @@ class AccelIntegrator:
             accel.z -= self.gravity_g
 
         # Convert G -> m/s^2 AFTER gravity removal (equivalent either way).
-        # XXX it's look suspicious. Test with removed multiply by G and see if it works better.
+        # XXX 1. it's look suspicious. Test with removed multiply by G and see if it works better.
         accel = accel * G
 
         # Bias estimation: average the first N samples (assumed stationary).
